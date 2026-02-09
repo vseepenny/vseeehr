@@ -4,11 +4,12 @@ import {
   Bell,
   User,
   ChevronDown,
-  Building2
+  Plus,
+  Settings,
+  Moon
 } from 'lucide-react';
 import { useState } from 'react';
 import type { ModuleType } from '../types';
-import DHSLogo from './DHSLogo';
 
 interface HeaderProps {
   currentModule: ModuleType;
@@ -19,24 +20,15 @@ interface HeaderProps {
   onMenuClick: () => void;
 }
 
-const modules: { id: ModuleType; label: string }[] = [
-  { id: 'EHR', label: 'EHR' },
+// Navigation tabs matching the new Figma design
+const navTabs: { id: ModuleType; label: string }[] = [
+  { id: 'Dashboard', label: 'Tracking Board' },
+  { id: 'Utilization', label: 'Utilization' },
+  { id: 'EHR', label: 'Telemedicine' },
   { id: 'Pharmacy', label: 'Pharmacy' },
-  { id: 'MAR', label: 'MAR' },
   { id: 'Dental', label: 'Dental' },
-  { id: 'Referrals', label: 'Referrals' },
-  { id: 'Claims', label: 'Claims' },
-  { id: 'Dashboard', label: 'Dashboard' },
-  { id: 'Facilities', label: 'Facilities' },
-  { id: 'Support', label: 'Support' },
-  { id: 'Training', label: 'Training' },
-];
-
-const facilities = [
-  'Adelanto ICE Processing Center',
-  'South Texas Family Residential Center',
-  'Otay Mesa Detention Center',
-  'Tacoma Northwest Detention Center',
+  { id: 'Claims', label: 'Claim' },
+  { id: 'Facilities', label: 'Administrative' },
 ];
 
 export default function Header({
@@ -48,114 +40,116 @@ export default function Header({
   onMenuClick,
 }: HeaderProps) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [showFacilityDropdown, setShowFacilityDropdown] = useState(false);
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-header">
-      {/* Global Sticky Header - Top Bar */}
+      {/* Main Header Bar */}
       <div className="bg-vsee-primary text-white">
-        <div className="max-w-[1440px] mx-auto px-4">
-          <div className="flex items-center justify-between h-14">
-            {/* Left section: Menu + Logo */}
-            <div className="flex items-center space-x-4">
+        <div className="max-w-[1920px] mx-auto px-4">
+          <div className="flex items-center justify-between h-12">
+            {/* Left section: Logo and Branding */}
+            <div className="flex items-center space-x-3">
               <button
                 onClick={onMenuClick}
-                className="p-2 hover:bg-vsee-primary-dark rounded-lg transition-colors"
+                className="p-1.5 hover:bg-vsee-primary-dark rounded transition-colors lg:hidden"
                 aria-label="Open menu"
               >
                 <Menu className="w-5 h-5" />
               </button>
 
-              {/* DHS/ICE Logo and Branding */}
-              <div className="flex items-center space-x-3">
-                <DHSLogo size={42} className="flex-shrink-0" />
+              {/* ICE Logo and Branding */}
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                  <svg viewBox="0 0 24 24" className="w-6 h-6 text-vsee-primary">
+                    <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.1"/>
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" fill="currentColor"/>
+                  </svg>
+                </div>
                 <div className="hidden sm:block">
-                  <div className="font-semibold text-sm">ICE Health Service Corps</div>
-                  <div className="text-xs text-white/80">Electronic Health Record</div>
+                  <div className="text-xs font-semibold leading-tight">U.S. Immigration</div>
+                  <div className="text-xs leading-tight">and Customs</div>
+                  <div className="text-xs leading-tight">Enforcement</div>
                 </div>
               </div>
-            </div>
 
-            {/* Center: Facility Selector */}
-            <div className="relative">
-              <button
-                onClick={() => setShowFacilityDropdown(!showFacilityDropdown)}
-                className="flex items-center space-x-2 px-4 py-2 bg-vsee-primary-dark rounded-lg hover:bg-opacity-80 transition-colors"
-              >
-                <Building2 className="w-4 h-4" />
-                <span className="text-sm font-medium hidden md:inline">{currentFacility}</span>
-                <span className="text-sm font-medium md:hidden">Facility</span>
-                <ChevronDown className="w-4 h-4" />
+              {/* New Patient Button */}
+              <button className="hidden md:flex items-center space-x-1.5 bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1.5 rounded text-sm font-medium transition-colors">
+                <Plus className="w-4 h-4" />
+                <span>New Patient</span>
               </button>
 
-              {showFacilityDropdown && (
-                <div className="absolute top-full mt-1 left-0 bg-white rounded-lg shadow-lg py-1 min-w-[280px] z-50">
-                  {facilities.map((facility) => (
-                    <button
-                      key={facility}
-                      onClick={() => {
-                        setShowFacilityDropdown(false);
-                      }}
-                      className={`w-full text-left px-4 py-2 text-sm hover:bg-neutral-gray-100 ${
-                        facility === currentFacility
-                          ? 'text-vsee-primary font-medium bg-vsee-primary/5'
-                          : 'text-neutral-gray-700'
-                      }`}
-                    >
-                      {facility}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Right section: Search + Notifications + Profile */}
-            <div className="flex items-center space-x-3">
               {/* Patient Search */}
-              <div className="hidden md:flex items-center bg-vsee-primary-dark rounded-lg px-3 py-1.5">
+              <div className="hidden lg:flex items-center bg-white/10 rounded px-3 py-1.5">
                 <Search className="w-4 h-4 text-white/70" />
                 <input
                   type="text"
-                  placeholder="Search by Name or A-Number..."
+                  placeholder="Patient Search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="bg-transparent border-none outline-none text-sm text-white placeholder-white/50 ml-2 w-48"
+                  className="bg-transparent border-none outline-none text-sm text-white placeholder-white/60 ml-2 w-32"
                 />
               </div>
+            </div>
 
-              {/* Mobile Search Button */}
-              <button className="md:hidden p-2 hover:bg-vsee-primary-dark rounded-lg">
+            {/* Center: Navigation Tabs */}
+            <nav className="hidden lg:flex items-center space-x-1">
+              {navTabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => onModuleChange(tab.id)}
+                  className={`px-3 py-1.5 text-sm font-medium rounded transition-colors ${
+                    currentModule === tab.id
+                      ? 'bg-white/20 text-white'
+                      : 'text-white/80 hover:text-white hover:bg-white/10'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </nav>
+
+            {/* Right section: Actions + Profile */}
+            <div className="flex items-center space-x-2">
+              {/* Mobile Search */}
+              <button className="lg:hidden p-1.5 hover:bg-vsee-primary-dark rounded transition-colors">
                 <Search className="w-5 h-5" />
               </button>
 
+              {/* Dark Mode Toggle */}
+              <button className="p-1.5 hover:bg-vsee-primary-dark rounded transition-colors hidden md:block">
+                <Moon className="w-5 h-5" />
+              </button>
+
+              {/* Settings */}
+              <button className="p-1.5 hover:bg-vsee-primary-dark rounded transition-colors hidden md:block">
+                <Settings className="w-5 h-5" />
+              </button>
+
               {/* Notifications */}
-              <button className="relative p-2 hover:bg-vsee-primary-dark rounded-lg transition-colors">
+              <button className="relative p-1.5 hover:bg-vsee-primary-dark rounded transition-colors">
                 <Bell className="w-5 h-5" />
-                <span className="absolute top-1 right-1 w-2 h-2 bg-status-error rounded-full"></span>
+                <span className="absolute top-0.5 right-0.5 w-2 h-2 bg-red-500 rounded-full"></span>
               </button>
 
               {/* User Profile */}
               <div className="relative">
                 <button
                   onClick={() => setShowProfileDropdown(!showProfileDropdown)}
-                  className="flex items-center space-x-2 p-2 hover:bg-vsee-primary-dark rounded-lg transition-colors"
+                  className="flex items-center space-x-2 p-1 hover:bg-vsee-primary-dark rounded transition-colors"
                 >
-                  <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
-                    <User className="w-4 h-4 text-vsee-primary" />
+                  <div className="w-7 h-7 bg-gray-300 rounded-full overflow-hidden flex items-center justify-center">
+                    <User className="w-4 h-4 text-gray-600" />
                   </div>
-                  <div className="hidden lg:block text-left">
-                    <div className="text-sm font-medium">{userName}</div>
-                    <div className="text-xs text-white/70">{userRole}</div>
-                  </div>
-                  <ChevronDown className="w-4 h-4 hidden lg:block" />
+                  <ChevronDown className="w-3 h-3 hidden sm:block" />
                 </button>
 
                 {showProfileDropdown && (
-                  <div className="absolute top-full mt-1 right-0 bg-white rounded-lg shadow-lg py-1 min-w-[180px] z-50">
-                    <div className="px-4 py-2 border-b border-neutral-gray-200">
+                  <div className="absolute top-full mt-1 right-0 bg-white rounded-lg shadow-lg py-1 min-w-[200px] z-50">
+                    <div className="px-4 py-3 border-b border-neutral-gray-200">
                       <div className="text-sm font-medium text-neutral-gray-700">{userName}</div>
                       <div className="text-xs text-neutral-gray-500">{userRole}</div>
+                      <div className="text-xs text-neutral-gray-400 mt-1">{currentFacility}</div>
                     </div>
                     <button className="w-full text-left px-4 py-2 text-sm text-neutral-gray-700 hover:bg-neutral-gray-100">
                       Profile Settings
@@ -174,24 +168,23 @@ export default function Header({
         </div>
       </div>
 
-      {/* Module Quick-Switch Bar */}
-      <div className="bg-white border-b border-neutral-gray-200">
-        <div className="max-w-[1440px] mx-auto px-4">
-          <div className="flex items-center overflow-x-auto hide-scrollbar">
-            {modules.map((module) => (
+      {/* Mobile Navigation Tabs */}
+      <div className="lg:hidden bg-vsee-primary border-t border-white/10">
+        <div className="max-w-[1920px] mx-auto px-2">
+          <div className="flex items-center overflow-x-auto hide-scrollbar py-1">
+            {navTabs.map((tab) => (
               <button
-                key={module.id}
-                onClick={() => onModuleChange(module.id)}
-                className={`module-tab whitespace-nowrap ${
-                  currentModule === module.id ? 'module-tab-active' : ''
+                key={tab.id}
+                onClick={() => onModuleChange(tab.id)}
+                className={`px-3 py-1.5 text-xs font-medium rounded whitespace-nowrap transition-colors ${
+                  currentModule === tab.id
+                    ? 'bg-white/20 text-white'
+                    : 'text-white/70 hover:text-white'
                 }`}
               >
-                {module.label}
+                {tab.label}
               </button>
             ))}
-            <button className="module-tab whitespace-nowrap text-neutral-gray-400">
-              More...
-            </button>
           </div>
         </div>
       </div>

@@ -7,6 +7,8 @@ import PharmacyModule from './pages/PharmacyModule';
 import MARModule from './pages/MARModule';
 import DashboardModule from './pages/DashboardModule';
 import FacilitiesModule from './pages/FacilitiesModule';
+import UtilizationModule from './pages/UtilizationModule';
+import DentalModule from './pages/DentalModule';
 import type { ModuleType } from './types';
 
 // Sidebar component
@@ -158,11 +160,11 @@ export default function App() {
           <Route path="/pharmacy" element={<PharmacyModule />} />
           <Route path="/mar" element={<MARModule />} />
           <Route path="/facilities" element={<FacilitiesModule />} />
-          <Route path="/dental" element={<PlaceholderModule title="Dental Module" />} />
+          <Route path="/dental" element={<DentalModule />} />
           <Route path="/referrals" element={<PlaceholderModule title="Referral Management" />} />
           <Route path="/claims" element={<PlaceholderModule title="Claims Management" />} />
           <Route path="/payments" element={<PlaceholderModule title="Medical Payments" />} />
-          <Route path="/utilization" element={<PlaceholderModule title="Utilization Management" />} />
+          <Route path="/utilization" element={<UtilizationModule />} />
           <Route path="/support" element={<PlaceholderModule title="Support Portal" />} />
           <Route path="/training" element={<PlaceholderModule title="Training / LMS" />} />
         </Routes>
